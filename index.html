@@ -5,48 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>割り勘アプリ</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Helvetica Neue', Arial, sans-serif;
-      background: #f0f4f8;
-      color: #2d3748;
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      background-attachment: fixed;
+      color: #e2e8f0;
       min-height: 100vh;
     }
 
     header {
-      background: #4c51bf;
-      color: white;
-      padding: 16px 24px;
-      font-size: 20px;
-      font-weight: bold;
+      padding: 20px 24px;
       text-align: center;
-      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-title {
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.02em;
     }
 
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 24px 16px;
+      padding: 28px 16px;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
     .card {
-      background: white;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .card h2 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #4c51bf;
-      margin-bottom: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a78bfa;
+      margin-bottom: 18px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.12em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(167, 139, 250, 0.4), transparent);
+      margin-left: 6px;
     }
 
     .input-row {
@@ -58,70 +93,96 @@
     input[type="number"],
     select {
       flex: 1;
-      padding: 10px 12px;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
       font-size: 14px;
+      color: #e2e8f0;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.28);
     }
 
     input:focus, select:focus {
-      border-color: #4c51bf;
+      border-color: rgba(167, 139, 250, 0.65);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+    }
+
+    select option {
+      background: #2a2155;
+      color: #e2e8f0;
     }
 
     button {
-      padding: 10px 18px;
+      padding: 11px 18px;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       cursor: pointer;
       font-size: 14px;
       font-weight: 600;
-      transition: background 0.2s, transform 0.1s;
+      transition: all 0.2s;
+      font-family: inherit;
     }
 
-    button:active { transform: scale(0.97); }
+    button:active { transform: scale(0.96) !important; }
 
     .btn-primary {
-      background: #4c51bf;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
       color: white;
       white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
     }
 
-    .btn-primary:hover { background: #434190; }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #6d28d9, #4338ca);
+      box-shadow: 0 6px 22px rgba(124, 58, 237, 0.6);
+      transform: translateY(-1px);
+    }
 
     .btn-danger {
       background: transparent;
-      color: #e53e3e;
-      font-size: 18px;
-      padding: 4px 8px;
+      color: rgba(252, 129, 129, 0.75);
+      font-size: 15px;
+      padding: 5px 9px;
+      line-height: 1;
+      border-radius: 8px;
     }
 
-    .btn-danger:hover { background: #fff5f5; }
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
 
     .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .tag {
       display: flex;
       align-items: center;
       gap: 4px;
-      background: #ebf4ff;
-      color: #2b6cb0;
-      padding: 4px 10px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(79, 70, 229, 0.22));
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      color: #c4b5fd;
+      padding: 5px 12px 5px 14px;
       border-radius: 20px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .expense-form {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .expense-form .row {
@@ -131,35 +192,58 @@
     }
 
     .expense-form label {
-      font-size: 13px;
-      color: #718096;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
       min-width: 52px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .participants-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
     .checkbox-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 4px;
     }
 
     .checkbox-label {
       display: flex;
       align-items: center;
-      gap: 5px;
-      background: #f7fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 6px 12px;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 7px 14px;
       font-size: 13px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.18s;
       user-select: none;
+      color: rgba(255, 255, 255, 0.6);
     }
 
-    .checkbox-label:hover { background: #ebf4ff; border-color: #90cdf4; }
-    .checkbox-label input { accent-color: #4c51bf; }
-    .checkbox-label.checked { background: #ebf4ff; border-color: #4c51bf; color: #2b6cb0; font-weight: 600; }
+    .checkbox-label:hover {
+      background: rgba(167, 139, 250, 0.14);
+      border-color: rgba(167, 139, 250, 0.4);
+      color: #c4b5fd;
+    }
+
+    .checkbox-label input { accent-color: #a78bfa; }
+
+    .checkbox-label.checked {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(79, 70, 229, 0.2));
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #c4b5fd;
+      font-weight: 600;
+    }
 
     table {
       width: 100%;
@@ -168,82 +252,105 @@
     }
 
     th {
-      background: #f7fafc;
-      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 9px 12px;
       text-align: left;
-      font-size: 12px;
-      color: #718096;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
       font-weight: 600;
-      border-bottom: 1px solid #e2e8f0;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     td {
-      padding: 10px;
-      border-bottom: 1px solid #f0f4f8;
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       vertical-align: middle;
+      color: #e2e8f0;
     }
 
     tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.025); }
 
-    .amount { font-weight: 700; color: #2d3748; }
-    .paid-by { color: #4c51bf; font-weight: 600; }
+    .amount { font-weight: 700; color: #a78bfa; }
+    .paid-by { color: #60a5fa; font-weight: 600; }
+    .participants-cell { font-size: 12px; color: rgba(255, 255, 255, 0.45); }
+
+    .settlement-list { display: flex; flex-direction: column; gap: 8px; }
 
     .settlement-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px;
-      background: #f7fafc;
-      border-radius: 8px;
-      margin-bottom: 8px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
       font-size: 14px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .settlement-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateX(2px);
     }
 
     .settlement-arrow {
-      color: #718096;
-      margin: 0 8px;
+      color: rgba(255, 255, 255, 0.3);
+      margin: 0 10px;
+      font-size: 18px;
     }
 
     .settlement-amount {
       font-weight: 700;
-      color: #2f855a;
-      background: #f0fff4;
-      padding: 4px 10px;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      padding: 5px 13px;
       border-radius: 20px;
       font-size: 14px;
     }
 
-    .settlement-from { color: #e53e3e; font-weight: 600; }
-    .settlement-to { color: #2f855a; font-weight: 600; }
+    .settlement-from { color: #fb7185; font-weight: 600; }
+    .settlement-to { color: #34d399; font-weight: 600; }
 
     .empty-msg {
       text-align: center;
-      color: #a0aec0;
+      color: rgba(255, 255, 255, 0.28);
       font-size: 13px;
-      padding: 16px 0;
+      padding: 24px 0;
     }
 
     .total-row {
       font-size: 13px;
-      color: #718096;
-      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.38);
+      margin-top: 14px;
       text-align: right;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .total-row strong { color: #2d3748; }
-
-    .section-split {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
+    .total-row strong {
+      color: #a78bfa;
+      font-size: 16px;
     }
 
-    .section-split span { font-size: 13px; color: #718096; }
+    .currency-unit {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+    ::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, 0.35); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 250, 0.55); }
   </style>
 </head>
 <body>
-  <header>💰 割り勘アプリ</header>
+  <header>
+    <div class="header-title">💰 割り勘アプリ</div>
+  </header>
   <div class="container">
 
     <!-- メンバー追加 -->
@@ -267,14 +374,14 @@
         <div class="row">
           <label>金額</label>
           <input type="number" id="expenseAmount" placeholder="0" min="0" />
-          <span style="font-size:14px;color:#718096;">円</span>
+          <span class="currency-unit">円</span>
         </div>
         <div class="row">
           <label>支払者</label>
           <select id="expensePayer"></select>
         </div>
         <div>
-          <div style="font-size:13px;color:#718096;margin-bottom:6px;">対象者</div>
+          <div class="participants-label">対象者</div>
           <div class="checkbox-group" id="expenseParticipants"></div>
         </div>
         <div class="row" style="justify-content:flex-end;">
@@ -334,7 +441,7 @@
     function renderMembers() {
       const list = document.getElementById('memberList');
       if (members.length === 0) {
-        list.innerHTML = '<span class="empty-msg" style="margin:0">まだメンバーがいません</span>';
+        list.innerHTML = '<span class="empty-msg" style="margin:0;padding:0">まだメンバーがいません</span>';
         return;
       }
       list.innerHTML = members.map(m =>
@@ -354,7 +461,7 @@
     function renderParticipantCheckboxes() {
       const wrap = document.getElementById('expenseParticipants');
       if (members.length === 0) {
-        wrap.innerHTML = '<span class="empty-msg" style="margin:0">メンバーを追加してください</span>';
+        wrap.innerHTML = '<span class="empty-msg" style="margin:0;padding:0">メンバーを追加してください</span>';
         return;
       }
       wrap.innerHTML = members.map(m => {
@@ -429,7 +536,7 @@
                 <td>${escHtml(e.desc)}</td>
                 <td class="amount">¥${e.amount.toLocaleString()}</td>
                 <td class="paid-by">${escHtml(e.payer)}</td>
-                <td style="font-size:13px;color:#718096">${e.participants.map(p => escHtml(p)).join(', ')}</td>
+                <td class="participants-cell">${e.participants.map(p => escHtml(p)).join(', ')}</td>
                 <td><button class="btn-danger" onclick="removeExpense(${e.id})">×</button></td>
               </tr>
             `).join('')}
@@ -470,11 +577,11 @@
       const settlements = calcSettlements(balance);
 
       if (settlements.length === 0) {
-        result.innerHTML = '<div class="empty-msg" style="color:#2f855a;font-weight:600;">精算は不要です！全員均等です ✓</div>';
+        result.innerHTML = '<div class="empty-msg" style="color:#34d399;font-weight:600;">精算は不要です！全員均等です ✓</div>';
         return;
       }
 
-      result.innerHTML = settlements.map(s => `
+      result.innerHTML = `<div class="settlement-list">${settlements.map(s => `
         <div class="settlement-item">
           <span>
             <span class="settlement-from">${escHtml(s.from)}</span>
@@ -483,7 +590,7 @@
           </span>
           <span class="settlement-amount">¥${s.amount.toLocaleString()}</span>
         </div>
-      `).join('');
+      `).join('')}</div>`;
     }
 
     function calcSettlements(balance) {
